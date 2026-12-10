@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PreBite — የትዕዛዝ መረጃ (ገጽ 2)</title>
+  <link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#e67e22" />
+  <style>
+    :root {
+      --bg-main: #070b12;
+      --bg-card: #101726;
+      --bg-card-soft: #172136;
+      --gold: #f59e0b;
+      --gold-bright: #fde047;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-gold: rgba(253, 224, 71, 0.35);
+      --red-bright: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans Ethiopic", "Abyssinica SIL", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.16), transparent 55%),
+        linear-gradient(180deg, #0c1322 0%, var(--bg-main) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(16, 23, 38, 0.94);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* 3D PB Logo */
+    .logo-3d {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fef08a, #f59e0b 52%, #92400e);
+      color: #070b12;
+      font-weight: 900;
+      font-size: 1.3rem;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 6px 0 #78350f,
+        0 12px 22px rgba(245, 158, 11, 0.4),
+        inset 0 2px 3px rgba(255, 255, 255, 0.75);
+      transform: perspective(420px) rotateX(10deg) rotateY(-10deg);
+      transition: transform 0.25s ease;
+      user-select: none;
+    }
+
+    .logo-3d:hover {
+      transform: perspective(420px) rotateX(0deg) rotateY(0deg) scale(1.05);
+    }
+
+    .top-brand-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    .top-step-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 28px 22px;
+      max-width: 640px;
+      margin: 0 auto;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.65);
+    }
+
+    .page-heading {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .page-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 7px;
+      font-size: 0.98rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(253, 224, 71, 0.28);
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+
+    .quick-times {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .time-chip {
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: var(--bg-card-soft);
+      border: 1px solid rgba(253, 224, 71, 0.28);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .time-chip:hover,
+    .time-chip.active {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .error-msg {
+      color: var(--red-bright);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 6px;
+      min-height: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      border-radius: 10px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #070b12;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-outline {
+      background: var(--bg-card-soft);
+      color: var(--gold-bright);
+      border: 1px solid var(--border-gold);
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .nav-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="logo-3d" aria-hidden="true">PB</div>
+        <div>
+          <div class="top-brand-title">PreBite</div>
+          <div class="top-step-sub">ደረጃ 2 ከ 4 — የደንበኛ መረጃ</div>
+        </div>
+      </div>
+      <a href="index.html" class="btn btn-outline btn-sm">መነሻ (Page 1)</a>
+    </header>
+
+    <main class="form-card">
+      <h1 class="page-heading">የትዕዛዝ መረጃ ያስገቡ</h1>
+      <p class="page-sub">ትዕዛዝዎ በትክክል እንዲደርስና ምግቡ በሚመጡበት ሰዓት እንዲዘጋጅ መረጃዎን ይሙሉ።</p>
+
+      <form id="detailsForm" novalidate>
+        <div class="form-group">
+          <label for="customerName">ሙሉ ስም (Name)</label>
+          <input
+            type="text"
+            id="customerName"
+            class="form-control"
+            placeholder="ለምሳሌ: በረከት አያሌው"
+            autocomplete="name"
+          />
+          <div class="error-msg" id="nameError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone">ስልክ ቁጥር (09 ወይም 07 የሚጀምር 10 አሃዝ)</label>
+          <input
+            type="tel"
+            id="customerPhone"
+            class="form-control"
+            placeholder="ለምሳሌ: 0912345678"
+            maxlength="10"
+            inputmode="numeric"
+            autocomplete="tel"
+          />
+          <div class="error-msg" id="phoneError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="arrivalTime">የሚደርሱበት / የሚፈልጉት ሰዓት (Arrival / Pickup Time)</label>
+          <input
+            type="text"
+            id="arrivalTime"
+            class="form-control"
+            placeholder="ለምሳሌ: በ 6 ሰዓት ወይም በ 15 ደቂቃ"
+          />
+          <div class="quick-times" aria-label="ፈጣን የሰዓት ምርጫዎች">
+            <button type="button" class="time-chip" data-time="በ 10 ደቂቃ">በ 10 ደቂቃ</button>
+            <button type="button" class="time-chip" data-time="በ 15 ደቂቃ">በ 15 ደቂቃ</button>
+            <button type="button" class="time-chip" data-time="በ 30 ደቂቃ">በ 30 ደቂቃ</button>
+            <button type="button" class="time-chip" data-time="በ 6:00 ሰዓት">በ 6:00 ሰዓት</button>
+            <button type="button" class="time-chip" data-time="በ 6:30 ሰዓት">በ 6:30 ሰዓት</button>
+          </div>
+          <div class="error-msg" id="timeError"></div>
+        </div>
+
+        <div class="nav-actions">
+          <a href="index.html" class="btn btn-outline">ተመለስ</a>
+          <button type="submit" class="btn btn-gold">ቀጣይ — ምግብ ምረጥ (Menu)</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    const CUSTOMER_STORAGE_KEY = "prebite_customer_details_v1";
+
+    const nameInput = document.getElementById("customerName");
+    const phoneInput = document.getElementById("customerPhone");
+    const timeInput = document.getElementById("arrivalTime");
+
+    const nameError = document.getElementById("nameError");
+    const phoneError = document.getElementById("phoneError");
+    const timeError = document.getElementById("timeError");
+
+    // ቀደም ብሎ የተቀመጠ መረጃ ካለ መሙላት
+    try {
+      const saved = JSON.parse(localStorage.getItem(CUSTOMER_STORAGE_KEY));
+      if (saved) {
+        if (saved.name) nameInput.value = saved.name;
+        if (saved.phone) phoneInput.value = saved.phone;
+        if (saved.arrivalTime) timeInput.value = saved.arrivalTime;
+      }
+    } catch {
+      // ignore corrupted storage
+    }
+
+    // የስልክ ቁጥር ፊደላት እንዳይገቡ ማጣራት
+    phoneInput.addEventListener("input", () => {
+      phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 10);
+      phoneError.textContent = "";
+    });
+
+    nameInput.addEventListener("input", () => {
+      nameError.textContent = "";
+    });
+
+    timeInput.addEventListener("input", () => {
+      timeError.textContent = "";
+      document.querySelectorAll(".time-chip").forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.time === timeInput.value.trim());
+      });
+    });
+
+    // ፈጣን የሰዓት ቁልፎች
+    document.querySelectorAll(".time-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        timeInput.value = chip.dataset.time;
+        timeError.textContent = "";
+        document.querySelectorAll(".time-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+      });
+    });
+
+    function isValidEthPhone(phone) {
+      return /^(09|07)\d{8}$/.test(phone.trim());
+    }
+
+    document.getElementById("detailsForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const arrivalTime = timeInput.value.trim();
+
+      let valid = true;
+      nameError.textContent = "";
+      phoneError.textContent = "";
+      timeError.textContent = "";
+
+      if (!name) {
+        nameError.textContent = "እባክዎ ሙሉ ስምዎን ያስገቡ።";
+        valid = false;
+      }
+
+      if (!isValidEthPhone(phone)) {
+        phoneError.textContent = "እባክዎ በ 09 ወይም በ 07 የሚጀምር ትክክለኛ 10 አሃዝ ስልክ ቁጥር ያስገቡ (ለምሳሌ 0912345678)።";
+        valid = false;
+      }
+
+      if (!arrivalTime) {
+        timeError.textContent = "እባክዎ የሚደርሱበትን ወይም የሚፈልጉትን ሰዓት ያስገቡ ወይም ይምረጡ።";
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      localStorage.setItem(
+        CUSTOMER_STORAGE_KEY,
+        JSON.stringify({ name, phone, arrivalTime })
+      );
+
+      window.location.href = "menu.html";
+    });
+  </script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch((err) => {
+        console.error("Service Worker registration failed:", err);
+      });
+    });
+  }
+</script>
+</body>
+</html>

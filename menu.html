@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PreBite — የምግብ ዝርዝር (ገጽ 3)</title>
+  <link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#e67e22" />
+  <style>
+    :root {
+      --bg-main: #070b12;
+      --bg-card: #101726;
+      --bg-card-soft: #172136;
+      --gold: #f59e0b;
+      --gold-bright: #fde047;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-gold: rgba(253, 224, 71, 0.35);
+      --red-bright: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans Ethiopic", "Abyssinica SIL", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.16), transparent 55%),
+        linear-gradient(180deg, #0c1322 0%, var(--bg-main) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 120px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(16, 23, 38, 0.94);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* 3D PB Logo */
+    .logo-3d {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fef08a, #f59e0b 52%, #92400e);
+      color: #070b12;
+      font-weight: 900;
+      font-size: 1.3rem;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 6px 0 #78350f,
+        0 12px 22px rgba(245, 158, 11, 0.4),
+        inset 0 2px 3px rgba(255, 255, 255, 0.75);
+      transform: perspective(420px) rotateX(10deg) rotateY(-10deg);
+      transition: transform 0.25s ease;
+      user-select: none;
+    }
+
+    .logo-3d:hover {
+      transform: perspective(420px) rotateX(0deg) rotateY(0deg) scale(1.05);
+    }
+
+    .top-brand-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    .top-step-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .customer-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .customer-banner strong {
+      color: var(--gold-bright);
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .dish-card {
+      background: var(--bg-card-soft);
+      border: 1px solid rgba(253, 224, 71, 0.22);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .dish-card.selected {
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.2), 0 12px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .dish-img-wrap {
+      width: 100%;
+      height: 135px;
+      background: linear-gradient(145deg, #131c31, #0c1220);
+      border-bottom: 1px solid rgba(253, 224, 71, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .dish-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dish-img-fallback {
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 8px;
+      opacity: 0.85;
+    }
+
+    .dish-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .dish-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .dish-price {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.86rem;
+      border-radius: 10px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #070b12;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.34);
+    }
+
+    .btn-outline {
+      background: var(--bg-card-soft);
+      color: var(--gold-bright);
+      border: 1px solid var(--border-gold);
+    }
+
+    .select-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid var(--border-gold);
+      background: rgba(16, 23, 38, 0.9);
+      color: var(--gold-bright);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .dish-card.selected .select-btn {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #070b12;
+      border-color: var(--gold-bright);
+    }
+
+    .selection-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 16, 29, 0.96);
+      border-top: 1px solid var(--gold);
+      padding: 14px 16px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.7);
+      z-index: 900;
+    }
+
+    .selection-bar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .selection-summary {
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .selection-count {
+      color: var(--gold-bright);
+      font-weight: 900;
+    }
+
+    .error-msg {
+      color: var(--red-bright);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .dish-img-wrap {
+        height: 112px;
+      }
+
+      .selection-bar-inner .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="logo-3d" aria-hidden="true">PB</div>
+        <div>
+          <div class="top-brand-title">PreBite</div>
+          <div class="top-step-sub">ደረጃ 3 ከ 4 — የምግብ ምርጫ</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="order-details.html" class="btn btn-outline btn-sm">ተመለስ (ገጽ 2)</a>
+        <a href="index.html" class="btn btn-outline btn-sm">መነሻ</a>
+      </div>
+    </header>
+
+    <div class="customer-banner" id="customerBanner">
+      <span>ደንበኛ: <strong id="dispName">-</strong></span>
+      <span>ስልክ: <strong id="dispPhone">-</strong></span>
+      <span>የሚደርሱበት ሰዓት: <strong id="dispTime">-</strong></span>
+    </div>
+
+    <section class="section-card">
+      <h1 class="section-title">የጾም ምግቦች (Yesome)</h1>
+      <p class="section-sub">የሚፈልጉትን ምግብ ይምረጡ (በቀጣዩ ገጽ ብዛቱን ማስገባት ይችላሉ)</p>
+      <div class="menu-grid" id="yesomeGrid"></div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">የፍስግ ምግቦች (Yefsk)</h2>
+      <p class="section-sub">የፍስግ ምግብ ምርጫዎች ከነዋጋቸው</p>
+      <div class="menu-grid" id="yefskGrid"></div>
+    </section>
+  </div>
+
+  <div class="selection-bar">
+    <div class="selection-bar-inner">
+      <div>
+        <div class="selection-summary">
+          የተመረጡ ምግቦች: <span class="selection-count" id="selectedCountText">0</span>
+          <span id="selectedNamesPreview" style="color: var(--text-muted); margin-left: 6px;"></span>
+        </div>
+        <div class="error-msg" id="menuError"></div>
+      </div>
+      <button type="button" id="nextToCheckoutBtn" class="btn btn-gold">ቀጣይ (Next) — ክፍያ እና ድምር</button>
+    </div>
+  </div>
+
+  <script>
+    const CUSTOMER_STORAGE_KEY = "prebite_customer_details_v1";
+    const SELECTED_DISHES_KEY = "prebite_selected_dishes_v1";
+
+    // የራስህን ምግብ ፎቶዎች በ `prebite` ፎልደር ውስጥ ስታስቀምጥ (ለምሳሌ shiro.jpg) እዚህ ባለው ስም ይታያሉ
+    const MENU_CATALOG = {
+      yesome: [
+        { id: "shiro", name: "ሽሮ (Shiro)", price: 95, img: "shiro.jpg" },
+        { id: "beyaynet", name: "በያይነት (Beyaynet)", price: 100, img: "beyaynet.jpg" },
+        { id: "frfer", name: "ፍርፍር (Frfer)", price: 90, img: "frfer.jpg" },
+        { id: "tegabino_shiro", name: "ተጋቢኖ ሽሮ (Tegabino Shiro)", price: 100, img: "tegabino-shiro.jpg" },
+        { id: "dench_frfer", name: "ድንች ፍርፍር (Dench Frfer)", price: 90, img: "dench-frfer.jpg" },
+        { id: "special_frfer", name: "ስፔሻል ፍርፍር (Special Frfer)", price: 100, img: "special-frfer.jpg" },
+        { id: "special_shiro", name: "ስፔሻል ሽሮ (Special Shiro)", price: 100, img: "special-shiro.jpg" },
+        { id: "pasta", name: "ፓስታ (Pasta)", price: 90, img: "pasta.jpg" },
+        { id: "mekoreni", name: "መኮረኒ (Mekoreni)", price: 90, img: "mekoreni.jpg" },
+        { id: "ruze", name: "ሩዝ (Ruze)", price: 95, img: "ruze.jpg" }
+      ],
+      yefsk: [
+        { id: "tebese", name: "ጥብስ (Tebese)", price: 250, img: "tebese.jpg" },
+        { id: "kuanta_frfer", name: "ቋንጣ ፍርፍር (Kuanta Frfer)", price: 270, img: "kuanta-frfer.jpg" },
+        { id: "keye_wete", name: "ቀይ ወጥ (Keye Wete)", price: 240, img: "keye-wete.jpg" },
+        { id: "enkulal_frfer", name: "እንቁላል ፍርፍር (Enkulal Frfer)", price: 200, img: "enkulal-frfer.jpg" },
+        { id: "special_dish", name: "ስፔሻል የምግብ ምርጫ (Special Dish)", price: 300, img: "special-dish.jpg" }
+      ]
+    };
+
+    const ALL_DISHES = [...MENU_CATALOG.yesome, ...MENU_CATALOG.yefsk];
+
+    let customer = null;
+    try {
+      customer = JSON.parse(localStorage.getItem(CUSTOMER_STORAGE_KEY));
+    } catch {
+      customer = null;
+    }
+
+    if (!customer || !customer.name || !customer.phone || !customer.arrivalTime) {
+      alert("እባክዎ መጀመሪያ የትዕዛዝ መረጃዎን (ስም፣ ስልክ ቁጥር እና ሰዓት) በገጽ 2 ያስገቡ።");
+      window.location.href = "order-details.html";
+    } else {
+      document.getElementById("dispName").textContent = customer.name;
+      document.getElementById("dispPhone").textContent = customer.phone;
+      document.getElementById("dispTime").textContent = customer.arrivalTime;
+    }
+
+    let selectedIds = new Set();
+    try {
+      const savedSelected = JSON.parse(localStorage.getItem(SELECTED_DISHES_KEY));
+      if (Array.isArray(savedSelected)) {
+        savedSelected.forEach((item) => {
+          if (item && item.id) selectedIds.add(item.id);
+        });
+      }
+    } catch {
+      selectedIds = new Set();
+    }
+
+    function createDishCard(dish) {
+      const isSelected = selectedIds.has(dish.id);
+      const card = document.createElement("div");
+      card.className = `dish-card${isSelected ? " selected" : ""}`;
+      card.dataset.id = dish.id;
+
+      const shortAmharicName = dish.name.split(" (")[0];
+
+      card.innerHTML = `
+        <div class="dish-img-wrap">
+          <img class="dish-img" src="${dish.img}" alt="" />
+          <div class="dish-img-fallback" style="display: none;">${shortAmharicName}</div>
+        </div>
+        <div class="dish-body">
+          <div>
+            <div class="dish-name">${dish.name}</div>
+            <div class="dish-price">${dish.price} ብር</div>
+          </div>
+          <button type="button" class="select-btn">${isSelected ? "ተመርጧል (Remove)" : "ምረጥ (Select)"}</button>
+        </div>
+      `;
+
+      const imgEl = card.querySelector(".dish-img");
+      const fallbackEl = card.querySelector(".dish-img-fallback");
+      imgEl.addEventListener("error", () => {
+        imgEl.style.display = "none";
+        fallbackEl.style.display = "block";
+      });
+
+      const btn = card.querySelector(".select-btn");
+      btn.addEventListener("click", () => {
+        document.getElementById("menuError").textContent = "";
+        if (selectedIds.has(dish.id)) {
+          selectedIds.delete(dish.id);
+          card.classList.remove("selected");
+          btn.textContent = "ምረጥ (Select)";
+        } else {
+          selectedIds.add(dish.id);
+          card.classList.add("selected");
+          btn.textContent = "ተመርጧል (Remove)";
+        }
+        updateSelectionBar();
+      });
+
+      return card;
+    }
+
+    const yesomeGrid = document.getElementById("yesomeGrid");
+    const yefskGrid = document.getElementById("yefskGrid");
+
+    MENU_CATALOG.yesome.forEach((dish) => yesomeGrid.appendChild(createDishCard(dish)));
+    MENU_CATALOG.yefsk.forEach((dish) => yefskGrid.appendChild(createDishCard(dish)));
+
+    function updateSelectionBar() {
+      const chosen = ALL_DISHES.filter((d) => selectedIds.has(d.id));
+      document.getElementById("selectedCountText").textContent = chosen.length;
+      const previewEl = document.getElementById("selectedNamesPreview");
+      if (chosen.length === 0) {
+        previewEl.textContent = "";
+      } else {
+        const names = chosen.map((d) => d.name.split(" (")[0]).join("፣ ");
+        previewEl.textContent = `(${names})`;
+      }
+    }
+
+    updateSelectionBar();
+
+    document.getElementById("nextToCheckoutBtn").addEventListener("click", () => {
+      const chosen = ALL_DISHES.filter((d) => selectedIds.has(d.id));
+      if (chosen.length === 0) {
+        document.getElementById("menuError").textContent = "እባክዎ ቢያንስ አንድ ምግብ ይምረጡ።";
+        return;
+      }
+
+      const payload = chosen.map((d) => ({
+        id: d.id,
+        name: d.name,
+        price: d.price,
+        qty: 1
+      }));
+
+      localStorage.setItem(SELECTED_DISHES_KEY, JSON.stringify(payload));
+      window.location.href = "checkout.html";
+    });
+  </script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch((err) => {
+        console.error("Service Worker registration failed:", err);
+      });
+    });
+  }
+</script>
+</body>
+</html>

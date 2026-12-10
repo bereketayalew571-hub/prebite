@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PreBite — ክፍያ እና ትዕዛዝ ማጠናቀቂያ (ገጽ 4)</title>
+  <link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#e67e22" />
+  <style>
+    :root {
+      --bg-main: #070b12;
+      --bg-card: #101726;
+      --bg-card-soft: #172136;
+      --gold: #f59e0b;
+      --gold-bright: #fde047;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-gold: rgba(253, 224, 71, 0.35);
+      --green: #22c55e;
+      --green-bright: #4ade80;
+      --red: #ef4444;
+      --red-bright: #f87171;
+      --cyan: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans Ethiopic", "Abyssinica SIL", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.16), transparent 55%),
+        linear-gradient(180deg, #0c1322 0%, var(--bg-main) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(16, 23, 38, 0.94);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-3d {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fef08a, #f59e0b 52%, #92400e);
+      color: #070b12;
+      font-weight: 900;
+      font-size: 1.3rem;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 6px 0 #78350f,
+        0 12px 22px rgba(245, 158, 11, 0.4),
+        inset 0 2px 3px rgba(255, 255, 255, 0.75);
+      transform: perspective(420px) rotateX(10deg) rotateY(-10deg);
+      transition: transform 0.25s ease;
+      user-select: none;
+    }
+
+    .logo-3d:hover {
+      transform: perspective(420px) rotateX(0deg) rotateY(0deg) scale(1.05);
+    }
+
+    .top-brand-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    .top-step-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin-bottom: 14px;
+    }
+
+    .payment-top-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .pay-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pay-provider {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    .pay-account {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.5px;
+      word-break: break-all;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.86rem;
+      border-radius: 10px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #070b12;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-outline {
+      background: var(--bg-card-soft);
+      color: var(--gold-bright);
+      border: 1px solid var(--border-gold);
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-card-soft);
+      border: 1px solid rgba(253, 224, 71, 0.2);
+      margin-bottom: 12px;
+    }
+
+    .item-meta {
+      min-width: 180px;
+      flex: 1;
+    }
+
+    .item-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .item-unit {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-input {
+      width: 78px;
+      padding: 8px 10px;
+      text-align: center;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: #0b111e;
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .item-subtotal {
+      font-weight: 800;
+      color: var(--gold-bright);
+      min-width: 95px;
+      text-align: right;
+    }
+
+    .total-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      margin-top: 14px;
+    }
+
+    .total-label {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .total-amount-green {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--green-bright);
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--border-gold);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      background: var(--bg-card-soft);
+    }
+
+    .receipt-preview {
+      max-width: 260px;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      margin: 12px auto 0;
+      display: none;
+    }
+
+    .error-msg {
+      color: var(--red-bright);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    .status-panel {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+    }
+
+    .status-panel.active {
+      display: block;
+    }
+
+    .order-code-box {
+      display: inline-block;
+      margin-top: 8px;
+      margin-right: 10px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(253, 224, 71, 0.14);
+      border: 1px solid var(--gold-bright);
+      color: var(--gold-bright);
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+
+    .status-pending {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+    }
+
+    .status-accepted {
+      background: rgba(34, 197, 94, 0.22);
+      color: var(--green-bright);
+      border: 2px solid var(--green-bright);
+      font-weight: 900;
+    }
+
+    .status-rejected {
+      background: rgba(239, 68, 68, 0.22);
+      color: var(--red-bright);
+      border: 2px solid var(--red-bright);
+      font-weight: 900;
+    }
+
+    .status-picked_up {
+      background: rgba(56, 189, 248, 0.22);
+      color: var(--cyan);
+      border: 2px solid var(--cyan);
+      font-weight: 900;
+    }
+
+    .track-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .track-input {
+      flex: 1;
+      min-width: 190px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 650px) {
+      .payment-top-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .item-subtotal {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="logo-3d" aria-hidden="true">PB</div>
+        <div>
+          <div class="top-brand-title">PreBite</div>
+          <div class="top-step-sub">ደረጃ 4 ከ 4 — ብዛት፣ ክፍያ እና ትዕዛዝ</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="menu.html" class="btn btn-outline btn-sm">ተመለስ (Menu)</a>
+        <a href="index.html" class="btn btn-outline btn-sm">መነሻ</a>
+      </div>
+    </header>
+
+    <section class="card" style="padding: 16px 18px;">
+      <div style="font-weight: 800; color: var(--gold-bright); font-size: 0.98rem;">
+        ቀደም ብለው ያዘዙትን ትዕዛዝ ሁኔታ ማየት (Track by Phone or Order Code)
+      </div>
+      <div class="track-row">
+        <input
+          type="text"
+          id="trackPhoneInput"
+          class="track-input"
+          placeholder="ስልክ ቁጥር (09/07...) ወይም ኮድ (PB-101) ያስገቡ"
+          maxlength="32"
+        />
+        <button type="button" id="trackOrderBtn" class="btn btn-outline btn-sm">ትዕዛዝ አሳይ</button>
+      </div>
+      <div class="error-msg" id="trackError" style="min-height: 0; margin-top: 6px;"></div>
+    </section>
+
+    <section class="payment-top-grid" aria-label="የመክፈያ መረጃዎች">
+      <div class="pay-box">
+        <div>
+          <div class="pay-provider">Telebirr (ግራ)</div>
+          <div class="pay-account" id="telebirrNumber">0950874265</div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="copyTelebirrBtn">Copy Telebirr</button>
+      </div>
+
+      <div class="pay-box">
+        <div>
+          <div class="pay-provider">CBE — የኢትዮጵያ ንግድ ባንክ (ቀኝ)</div>
+          <div class="pay-account" id="cbeNumber">1000648647992</div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="copyCbeBtn">Copy CBE</button>
+      </div>
+    </section>
+
+    <section class="card" style="padding: 16px 18px;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.95rem;">
+        <span>ደንበኛ: <strong style="color: var(--gold-bright);" id="chkName">-</strong></span>
+        <span>ስልክ: <strong style="color: var(--gold-bright);" id="chkPhone">-</strong></span>
+        <span>የሚደርሱበት ሰዓት: <strong style="color: var(--gold-bright);" id="chkTime">-</strong></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h1 class="section-title">የተመረጡ ምግቦች እና ብዛት (Default = 1)</h1>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">
+        ብዛት ባዶ ቢሆን ወይም 0 / ከዜሮ በታች ቢጻፍ በራስ-ሰር ወደ <strong>1</strong> ይመለሳል።
+      </p>
+      <div id="itemsContainer"></div>
+
+      <div class="total-bar">
+        <span class="total-label">ጠቅላላ ክፍያ (Total)</span>
+        <span class="total-amount-green" id="grandTotalDisplay">0 ብር</span>
+      </div>
+    </section>
+
+    <section class="card" id="orderSubmissionCard">
+      <h2 class="section-title">የክፍያ ደረሰኝ ፎቶ ያስገቡ (Receipt)</h2>
+      <div class="upload-zone">
+        <label for="receiptInput" class="btn btn-outline btn-sm">የደረሰኝ ፎቶ ምረጥ</label>
+        <input type="file" id="receiptInput" accept="image/*" style="display: none;" />
+        <div id="receiptFileName" style="color: var(--text-muted); font-size: 0.9rem; margin-top: 8px;">
+          ምንም ደረሰኝ አልተመረጠም
+        </div>
+        <img id="receiptPreview" class="receipt-preview" alt="የደረሰኝ ፎቶ ቅድመ እይታ" />
+      </div>
+
+      <div class="error-msg" id="checkoutError"></div>
+
+      <div style="margin-top: 18px; display: flex; justify-content: flex-end;">
+        <button type="button" id="submitOrderBtn" class="btn btn-gold">Order (ትዕዛዝ ላክ)</button>
+      </div>
+    </section>
+
+    <section class="status-panel" id="liveStatusPanel">
+      <h2 class="section-title" style="margin-bottom: 6px;">የትዕዛዝ ቀጥታ ሁኔታ (Live Status)</h2>
+      <p id="statusOrderMeta" style="color: var(--text-muted); font-size: 0.92rem;"></p>
+      <p id="statusDishesLine" style="color: var(--text-main); font-size: 0.92rem; margin-top: 6px;"></p>
+      <div style="margin-top: 6px;">
+        <span class="order-code-box" id="statusOrderCode">ኮድ: PB-101</span>
+        <span id="statusBadge" class="status-badge status-pending">PENDING</span>
+      </div>
+      <p id="statusNote" style="margin-top: 12px; font-size: 0.95rem;"></p>
+      <div style="margin-top: 16px;">
+        <button type="button" id="newOrderBtn" class="btn btn-outline btn-sm">አዲስ ትዕዛዝ ጀምር (New Order)</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const CUSTOMER_STORAGE_KEY = "prebite_customer_details_v1";
+    const SELECTED_DISHES_KEY = "prebite_selected_dishes_v1";
+    const ACTIVE_ORDER_KEY = "prebite_active_order_id_v1";
+    const LAST_TRACK_QUERY_KEY = "prebite_last_track_query_v1";
+
+    const TELEBIRR_ACC = "0950874265";
+    const CBE_ACC = "1000648647992";
+
+    let customer = null;
+    let items = [];
+    let receiptDataUrl = "";
+    let activeOrderId = localStorage.getItem(ACTIVE_ORDER_KEY) || "";
+    let lastTrackQuery = localStorage.getItem(LAST_TRACK_QUERY_KEY) || "";
+    let orderSubmittedOnce = false;
+
+    const submitBtn = document.getElementById("submitOrderBtn");
+
+    try {
+      customer = JSON.parse(localStorage.getItem(CUSTOMER_STORAGE_KEY));
+    } catch {
+      customer = null;
+    }
+
+    try {
+      const rawItems = JSON.parse(localStorage.getItem(SELECTED_DISHES_KEY));
+      items = Array.isArray(rawItems) ? rawItems : [];
+    } catch {
+      items = [];
+    }
+
+    async function fetchOrderFromServer(query) {
+      const res = await fetch(`/api/orders/track?q=${encodeURIComponent(query)}`);
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data && data.order ? data.order : null;
+    }
+
+    function applyOrderToStatusUI(order) {
+      if (!order) return;
+
+      const codeText = order.orderCode || `ORD-${String(order.id || "").slice(-4)}`;
+      const panel = document.getElementById("liveStatusPanel");
+      const codeBox = document.getElementById("statusOrderCode");
+      const badge = document.getElementById("statusBadge");
+      const meta = document.getElementById("statusOrderMeta");
+      const dishesLine = document.getElementById("statusDishesLine");
+      const note = document.getElementById("statusNote");
+
+      panel.classList.add("active");
+      codeBox.textContent = `ኮድ: ${codeText}`;
+      meta.textContent = `ደንበኛ: ${order.customer.name} (${order.customer.phone}) | ሰዓት: ${order.customer.arrivalTime} | ድምር: ${order.total} ብር`;
+
+      const dishSummary = (order.items || [])
+        .map((it) => `${it.name.split(" (")[0]} × ${it.qty}`)
+        .join("፣ ");
+      dishesLine.textContent = `የታዘዙ ምግቦች: ${dishSummary}`;
+
+      badge.className = "status-badge";
+      if (order.status === "picked_up") {
+        badge.classList.add("status-picked_up");
+        badge.textContent = "PICKED UP (ተሰጥቷል)";
+        note.innerHTML = `<strong style="color: var(--cyan);">ምግብዎ ተሰጥቷል / ተረክበዋል።</strong> ስለተጠቀሙ እናመሰግናለን!`;
+      } else if (order.status === "accepted") {
+        badge.classList.add("status-accepted");
+        badge.textContent = "ACCEPTED (ተቀባይነት አግኝቷል)";
+        note.innerHTML = `<strong style="color: var(--green-bright);">ምግብ ቤቱ ትዕዛዝዎን ተቀብሏል!</strong> ሲደርሱ ስምዎን እና <strong>${codeText}</strong> ኮድን ለባለቤቱ ያሳውቁ።`;
+      } else if (order.status === "rejected") {
+        badge.classList.add("status-rejected");
+        badge.textContent = "REJECT (ተመልሷል / ውድቅ ሆኗል)";
+        note.innerHTML = `<strong style="color: var(--red-bright);">ትዕዛዝዎ በአስተዳዳሪ ተመልሷል።</strong> እባክዎ የደረሰኝ መረጃ ወይም ምግብ ቤቱን በስልክ ያረጋግጡ።`;
+      } else {
+        badge.classList.add("status-pending");
+        badge.textContent = "PENDING (በመጠባበቅ ላይ)";
+        note.textContent = "ትዕዛዝዎና የክፍያ ደረሰኝዎ በሰርቨሩ ተቀምጧል፤ የአስተዳዳሪ ምላሽ በመጠባበቅ ላይ ነው...";
+      }
+    }
+
+    async function syncLiveStatus() {
+      const lookupKey = activeOrderId || lastTrackQuery;
+      if (!lookupKey) return;
+      try {
+        const order = await fetchOrderFromServer(lookupKey);
+        if (order) {
+          applyOrderToStatusUI(order);
+        }
+      } catch {
+        // ignore temporary network error during polling
+      }
+    }
+
+    async function initPage() {
+      let existingServerOrder = null;
+      if (activeOrderId || lastTrackQuery) {
+        try {
+          existingServerOrder = await fetchOrderFromServer(activeOrderId || lastTrackQuery);
+        } catch {
+          existingServerOrder = null;
+        }
+      }
+
+      if ((!customer || !items.length) && existingServerOrder) {
+        customer = existingServerOrder.customer;
+        items = existingServerOrder.items || [];
+        document.getElementById("orderSubmissionCard").style.display = "none";
+      } else if (!customer || !customer.name || !customer.phone || !customer.arrivalTime) {
+        alert("እባክዎ መጀመሪያ የትዕዛዝ መረጃዎን (ገጽ 2) ያስገቡ።");
+        window.location.href = "order-details.html";
+        return;
+      } else if (items.length === 0) {
+        alert("እባክዎ መጀመሪያ ከምግብ ዝርዝር (ገጽ 3) ምግብ ይምረጡ።");
+        window.location.href = "menu.html";
+        return;
+      }
+
+      if (customer) {
+        document.getElementById("chkName").textContent = customer.name || "-";
+        document.getElementById("chkPhone").textContent = customer.phone || "-";
+        document.getElementById("chkTime").textContent = customer.arrivalTime || "-";
+      }
+
+      items = items.map((it) => ({
+        id: it.id,
+        name: it.name,
+        price: Number(it.price) || 0,
+        qty: normalizeQty(it.qty)
+      }));
+
+      renderItems();
+
+      if (existingServerOrder) {
+        applyOrderToStatusUI(existingServerOrder);
+      }
+    }
+
+    function normalizeQty(val) {
+      const parsed = parseInt(val, 10);
+      if (Number.isNaN(parsed) || parsed <= 0) return 1;
+      return parsed;
+    }
+
+    function computeTotal() {
+      return items.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function renderItems() {
+      const container = document.getElementById("itemsContainer");
+      container.innerHTML = "";
+
+      items.forEach((item, index) => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+        const subtotal = item.price * item.qty;
+
+        row.innerHTML = `
+          <div class="item-meta">
+            <div class="item-name">${item.name}</div>
+            <div class="item-unit">የአንዱ ዋጋ: ${item.price} ብር</div>
+          </div>
+          <div class="qty-box">
+            <label for="qty_${index}" style="font-size: 0.88rem; color: var(--text-muted);">ብዛት:</label>
+            <input
+              type="number"
+              id="qty_${index}"
+              class="qty-input"
+              min="1"
+              value="${item.qty}"
+            />
+          </div>
+          <div class="item-subtotal" id="sub_${index}">${subtotal} ብር</div>
+        `;
+
+        const inputEl = row.querySelector(`#qty_${index}`);
+
+        inputEl.addEventListener("input", () => {
+          const raw = inputEl.value.trim();
+          if (raw === "") {
+            item.qty = 1;
+            updateTotalsUI(index);
+            return;
+          }
+          const num = parseInt(raw, 10);
+          if (Number.isNaN(num) || num <= 0) {
+            item.qty = 1;
+            inputEl.value = "1";
+          } else {
+            item.qty = num;
+          }
+          updateTotalsUI(index);
+        });
+
+        inputEl.addEventListener("blur", () => {
+          item.qty = normalizeQty(inputEl.value);
+          inputEl.value = String(item.qty);
+          updateTotalsUI(index);
+        });
+
+        container.appendChild(row);
+      });
+
+      document.getElementById("grandTotalDisplay").textContent = `${computeTotal()} ብር`;
+      localStorage.setItem(SELECTED_DISHES_KEY, JSON.stringify(items));
+    }
+
+    function updateTotalsUI(index) {
+      const item = items[index];
+      const subEl = document.getElementById(`sub_${index}`);
+      if (subEl && item) {
+        subEl.textContent = `${item.price * item.qty} ብር`;
+      }
+      document.getElementById("grandTotalDisplay").textContent = `${computeTotal()} ብር`;
+      localStorage.setItem(SELECTED_DISHES_KEY, JSON.stringify(items));
+    }
+
+    async function copyText(text, btn, defaultLabel) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+      btn.textContent = "Copied!";
+      setTimeout(() => {
+        btn.textContent = defaultLabel;
+      }, 1500);
+    }
+
+    document.getElementById("copyTelebirrBtn").addEventListener("click", (e) => {
+      copyText(TELEBIRR_ACC, e.currentTarget, "Copy Telebirr");
+    });
+
+    document.getElementById("copyCbeBtn").addEventListener("click", (e) => {
+      copyText(CBE_ACC, e.currentTarget, "Copy CBE");
+    });
+
+    document.getElementById("receiptInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      document.getElementById("checkoutError").textContent = "";
+      document.getElementById("receiptFileName").textContent = file.name;
+
+      orderSubmittedOnce = false;
+      submitBtn.disabled = false;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        receiptDataUrl = reader.result;
+        const preview = document.getElementById("receiptPreview");
+        preview.src = receiptDataUrl;
+        preview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    const trackPhoneInput = document.getElementById("trackPhoneInput");
+    trackPhoneInput.addEventListener("input", () => {
+      document.getElementById("trackError").textContent = "";
+    });
+
+    document.getElementById("trackOrderBtn").addEventListener("click", async () => {
+      const query = trackPhoneInput.value.trim();
+      const errEl = document.getElementById("trackError");
+      errEl.textContent = "";
+
+      if (!query) {
+        errEl.textContent = "እባክዎ ስልክ ቁጥር ወይም የትዕዛዝ ኮድ (ለምሳሌ PB-101) ያስገቡ።";
+        return;
+      }
+
+      try {
+        const found = await fetchOrderFromServer(query);
+        if (!found) {
+          errEl.textContent = "በዚህ ስልክ ቁጥር ወይም ኮድ የተመዘገበ ትዕዛዝ አልተገኘም።";
+          return;
+        }
+
+        activeOrderId = found.id;
+        lastTrackQuery = query;
+        localStorage.setItem(ACTIVE_ORDER_KEY, activeOrderId);
+        localStorage.setItem(LAST_TRACK_QUERY_KEY, lastTrackQuery);
+        applyOrderToStatusUI(found);
+        document.getElementById("liveStatusPanel").scrollIntoView({ behavior: "smooth" });
+      } catch {
+        errEl.textContent = "ከሰርቨሩ ጋር መገናኘት አልተቻለም። እባክዎ server.js መሮጡን ያረጋግጡ።";
+      }
+    });
+
+    document.getElementById("newOrderBtn").addEventListener("click", () => {
+      localStorage.removeItem(ACTIVE_ORDER_KEY);
+      localStorage.removeItem(SELECTED_DISHES_KEY);
+      window.location.href = "menu.html";
+    });
+
+    submitBtn.addEventListener("click", async () => {
+      const errorEl = document.getElementById("checkoutError");
+      errorEl.textContent = "";
+
+      if (orderSubmittedOnce) {
+        errorEl.textContent = "ይህ ትዕዛዝ ቀድሞ ተልኳል። አዲስ ትዕዛዝ ለማዘዝ 'አዲስ ትዕዛዝ ጀምር' ይጠቀሙ።";
+        return;
+      }
+
+      if (!receiptDataUrl) {
+        errorEl.textContent = "እባክዎ ትዕዛዝዎን ከማጠናቀቅዎ በፊት የክፍያ ደረሰኝ ፎቶ ያስገቡ።";
+        return;
+      }
+
+      items = items.map((it) => ({
+        ...it,
+        qty: normalizeQty(it.qty)
+      }));
+
+      const totalAmount = computeTotal();
+      submitBtn.disabled = true;
+
+      try {
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            customer: {
+              name: customer.name,
+              phone: customer.phone,
+              arrivalTime: customer.arrivalTime
+            },
+            items,
+            total: totalAmount,
+            receipt: receiptDataUrl
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.order) {
+          submitBtn.disabled = false;
+          errorEl.textContent = (data && data.error) || "ትዕዛዝ መላክ አልተቻለም።";
+          return;
+        }
+
+        orderSubmittedOnce = true;
+        activeOrderId = data.order.id;
+        lastTrackQuery = data.order.orderCode || data.order.id;
+        localStorage.setItem(ACTIVE_ORDER_KEY, activeOrderId);
+        localStorage.setItem(LAST_TRACK_QUERY_KEY, lastTrackQuery);
+
+        applyOrderToStatusUI(data.order);
+        document.getElementById("liveStatusPanel").scrollIntoView({ behavior: "smooth" });
+      } catch {
+        submitBtn.disabled = false;
+        errorEl.textContent = "ከሰርቨሩ ጋር መገናኘት አልተቻለም። እባክዎ server.js መሮጡን ያረጋግጡ።";
+      }
+    });
+
+    initPage();
+    setInterval(syncLiveStatus, 2500);
+  </script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch((err) => {
+        console.error("Service Worker registration failed:", err);
+      });
+    });
+  }
+</script>
+</body>
+</html>

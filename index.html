@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PreBite — ቀድመው ይዘዙ፣ መጥተው ይመገቡ</title>
+  <link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#e67e22" />
+  <style>
+    :root {
+      --bg-main: #070b12;
+      --bg-card: #101726;
+      --bg-card-soft: #172136;
+      --gold: #f59e0b;
+      --gold-bright: #fde047;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-gold: rgba(253, 224, 71, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans Ethiopic", "Abyssinica SIL", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.16), transparent 55%),
+        linear-gradient(180deg, #0c1322 0%, var(--bg-main) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(16, 23, 38, 0.94);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* 3D PB Logo */
+    .logo-3d {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #fef08a, #f59e0b 52%, #92400e);
+      color: #070b12;
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 6px 0 #78350f,
+        0 12px 24px rgba(245, 158, 11, 0.42),
+        inset 0 2px 3px rgba(255, 255, 255, 0.75);
+      transform: perspective(420px) rotateX(10deg) rotateY(-10deg);
+      transition: transform 0.25s ease;
+      user-select: none;
+    }
+
+    .logo-3d:hover {
+      transform: perspective(420px) rotateX(0deg) rotateY(0deg) scale(1.05);
+    }
+
+    .logo-3d.hero-logo {
+      width: 82px;
+      height: 82px;
+      font-size: 1.95rem;
+      border-radius: 20px;
+    }
+
+    .top-brand-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    .top-restaurant-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .hero-brand-name {
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(to right, #fef08a, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-restaurant-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .hero-tagline {
+      font-size: 1.02rem;
+      color: var(--gold-bright);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .food-frame {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin: 14px auto 24px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+      background: var(--bg-card-soft);
+    }
+
+    .food-showcase {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: contrast(1.05) saturate(1.1);
+    }
+
+    .food-placeholder-note {
+      padding: 64px 20px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      display: none;
+    }
+
+    .food-placeholder-note.visible {
+      display: block;
+    }
+
+    .food-caption-bar {
+      background: rgba(7, 11, 18, 0.9);
+      border-top: 1px solid var(--border-gold);
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      border-radius: 10px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #070b12;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.36);
+    }
+
+    .btn-outline {
+      background: var(--bg-card-soft);
+      color: var(--gold-bright);
+      border: 1px solid var(--border-gold);
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-title {
+      color: var(--gold-bright);
+      font-size: 1.28rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .modal-info-row {
+      margin-bottom: 10px;
+      color: var(--text-main);
+      font-size: 0.96rem;
+    }
+
+    .modal-label {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      .hero-brand-name {
+        font-size: 1.95rem;
+      }
+
+      .food-showcase {
+        height: 280px;
+      }
+
+      .action-group .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="logo-3d" aria-hidden="true">PB</div>
+        <div>
+          <div class="top-brand-title">PreBite</div>
+          <div class="top-restaurant-sub" id="topRestaurantName">በረከት ቁርስና ምሳ ቤት</div>
+        </div>
+      </div>
+      <a href="admin.html" class="btn btn-outline btn-sm">አስተዳዳሪ (Admin)</a>
+    </header>
+
+    <main class="hero-card">
+      <div class="hero-header">
+        <div class="logo-3d hero-logo" aria-hidden="true">PB</div>
+        <h1 class="hero-brand-name">PreBite</h1>
+        <p class="hero-restaurant-name" id="heroRestaurantName">በረከት ቁርስና ምሳ ቤት</p>
+        <p class="hero-tagline">ቀድመው ይዘዙ፣ መጥተው ይመገቡ — ሰልፍ ሳይጠብቁ በፍጥነት ያግኙ</p>
+      </div>
+
+      <div class="food-frame">
+        <img
+          id="heroFoodImage"
+          class="food-showcase"
+          src="ethiopian-food.jpg"
+          alt=""
+        />
+        <div class="food-placeholder-note" id="foodFallbackNote">
+          የምግብ ፎቶ አልተጫነም — በ <code>prebite</code> ፎልደር ውስጥ <code>ethiopian-food.jpg</code> አስቀምጥ።
+        </div>
+        <div class="food-caption-bar" id="heroFoodCaption">
+          ትኩስ የኢትዮጵያ ባህላዊ ምግቦች — ቀድመው ያዙና በተናገሩት ሰዓት ይዘጋጅልዎታል
+        </div>
+      </div>
+
+      <div class="action-group">
+        <a href="order-details.html" class="btn btn-gold">አሁን ይዘዙ (Order Now)</a>
+        <a href="admin.html" class="btn btn-outline">አስተዳዳሪ (Admin)</a>
+        <button type="button" id="openAboutBtn" class="btn btn-outline">ስለ ምግብ ቤቱ (About)</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- About Restaurant Modal -->
+  <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-box">
+      <h2 id="aboutTitle" class="modal-title">ስለ ምግብ ቤቱ</h2>
+      <p class="modal-info-row" id="aboutDescription"></p>
+      <p class="modal-info-row">
+        <span class="modal-label">የሚዘጋጁ ምግቦች:</span>
+        የጾም ምግቦች (ሽሮ፣ በያይነት፣ ፍርፍር፣ ተጋቢኖ ሽሮ፣ ድንች ፍርፍር፣ ስፔሻል ፍርፍር፣ ስፔሻል ሽሮ፣ ፓስታ፣ መኮረኒ፣ ሩዝ) እና የፍስግ ምግቦች (ጥብስ፣ ቋንጣ ፍርፍር፣ ቀይ ወጥ፣ እንቁላል ፍርፍር፣ ስፔሻል የምግብ ምርጫ)።
+      </p>
+      <p class="modal-info-row">
+        <span class="modal-label">አድራሻ (Location):</span>
+        <span id="aboutLocation"></span>
+      </p>
+      <p class="modal-info-row" style="margin-bottom: 20px;">
+        <span class="modal-label">የአገልግሎት ሁኔታ:</span>
+        <span id="aboutHours"></span>
+      </p>
+      <button type="button" id="closeAboutBtn" class="btn btn-gold">ዝጋ</button>
+    </div>
+  </div>
+
+  <script>
+    const RESTAURANT_STORAGE_KEY = "prebite_restaurant_profile_v1";
+
+    // በ `prebite` ፎልደር ውስጥ የራስህን ፎቶ በ "ethiopian-food.jpg" ስም ብታስቀምጥ በቀጥታ ይታያል
+    const defaultRestaurant = {
+      name: "በረከት ቁርስና ምሳ ቤት",
+      description:
+        "የሚወዱትን የኢትዮጵያ ባህላዊ ምግብ ቀድመው በመስመር ላይ በማዘዝ ሰልፍ ሳይጠብቁ በተናገሩት ሰዓት መጥተው እንዲመገቡ የተዘጋጀ ምግብ ቤት ነው።",
+      location: "ባሕር ዳር — ግቢ አካባቢ",
+      hours: "ቀድሞ የማዘዝ አገልግሎት ክፍት ነው",
+      image: "ethiopian-food.jpg",
+      caption: "ትኩስ የኢትዮጵያ ባህላዊ ምግቦች — ቀድመው ያዙና በተናገሩት ሰዓት ይዘጋጅልዎታል"
+    };
+
+    function loadRestaurantProfile() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(RESTAURANT_STORAGE_KEY));
+        return { ...defaultRestaurant, ...(saved || {}) };
+      } catch {
+        return { ...defaultRestaurant };
+      }
+    }
+
+    const profile = loadRestaurantProfile();
+    const heroImg = document.getElementById("heroFoodImage");
+    const fallbackNote = document.getElementById("foodFallbackNote");
+
+    document.getElementById("topRestaurantName").textContent = profile.name;
+    document.getElementById("heroRestaurantName").textContent = profile.name;
+    document.getElementById("heroFoodCaption").textContent = profile.caption;
+    document.getElementById("aboutDescription").textContent = profile.description;
+    document.getElementById("aboutLocation").textContent = profile.location;
+    document.getElementById("aboutHours").textContent = profile.hours;
+
+    heroImg.addEventListener("error", () => {
+      heroImg.style.display = "none";
+      fallbackNote.classList.add("visible");
+    });
+
+    heroImg.src = profile.image;
+
+    const aboutModal = document.getElementById("aboutModal");
+    document.getElementById("openAboutBtn").addEventListener("click", () => {
+      aboutModal.classList.add("open");
+    });
+    document.getElementById("closeAboutBtn").addEventListener("click", () => {
+      aboutModal.classList.remove("open");
+    });
+    aboutModal.addEventListener("click", (event) => {
+      if (event.target === aboutModal) {
+        aboutModal.classList.remove("open");
+      }
+    });
+  </script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch((err) => {
+        console.error("Service Worker registration failed:", err);
+      });
+    });
+  }
+</script>
+</body>
+</html>
