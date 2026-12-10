@@ -528,9 +528,30 @@
       return audioCtxInstance;
     }
 
-    document.addEventListener("click", () => {
+    function unlockAlertsOnInteraction() {
       ensureAudioContext();
-    });
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+    }
+
+    document.addEventListener("click", unlockAlertsOnInteraction);
+    document.addEventListener("pointerdown", unlockAlertsOnInteraction);
+
+    function showNewOrderSystemNotification(newOrdersCount) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      try {
+        new Notification("PreBite — አዲስ ትዕዛዝ ገብቷል!", {
+          body: newOrdersCount === 1
+            ? "አዲስ የደንበኛ ትዕዛዝ ደርሷል።"
+            : `${newOrdersCount} አዳዲስ የደንበኛ ትዕዛዞች ደርሰዋል።`,
+          icon: "/icon-192.png",
+          silent: false
+        });
+      } catch {
+        // ignore notification error
+      }
+    }
 
     function playAlertSound() {
       try {
@@ -597,7 +618,7 @@
         const initial = await fetchAdminOrders(candidatePass);
         adminPassHeader = candidatePass;
         isUnlocked = true;
-        ensureAudioContext();
+        unlockAlertsOnInteraction();
         document.getElementById("loginCard").style.display = "none";
         document.getElementById("adminPanel").classList.add("active");
         lastKnownOrderIds = new Set(initial.map((o) => o.id));
@@ -609,6 +630,7 @@
     });
 
     document.getElementById("testSoundBtn").addEventListener("click", () => {
+      unlockAlertsOnInteraction();
       playAlertSound();
     });
 
@@ -802,16 +824,19 @@
       if (!isUnlocked || !adminPassHeader) return;
       try {
         const current = await fetchAdminOrders(adminPassHeader);
-        let hasNew = false;
+        let newCount = 0;
         current.forEach((o) => {
           if (!lastKnownOrderIds.has(o.id)) {
-            hasNew = true;
+            newCount += 1;
             lastKnownOrderIds.add(o.id);
           }
         });
         latestOrders = current;
-        if (shouldAlertOnNew && hasNew) {
+        if (shouldAlertOnNew && newCount > 0) {
           playAlertSound();
+          if (document.hidden) {
+            showNewOrderSystemNotification(newCount);
+          }
         }
         renderOrders(current);
       } catch {
