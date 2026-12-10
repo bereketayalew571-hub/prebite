@@ -558,29 +558,36 @@
         const ctx = ensureAudioContext();
         if (!ctx) return;
 
-        const notes = [
-          { freq: 987.77, startOffset: 0.0, duration: 0.16 },
-          { freq: 1318.51, startOffset: 0.22, duration: 0.18 },
-          { freq: 1567.98, startOffset: 0.46, duration: 0.28 }
+        // 5-second clear, pleasant chime sequence (0.0s to 5.0s)
+        const chimes = [
+          { freq: 783.99, type: "sine", startOffset: 0.0, duration: 0.55, peakGain: 0.24 },
+          { freq: 1046.50, type: "triangle", startOffset: 0.45, duration: 0.65, peakGain: 0.22 },
+          { freq: 1318.51, type: "sine", startOffset: 0.95, duration: 0.85, peakGain: 0.24 },
+
+          { freq: 783.99, type: "sine", startOffset: 2.05, duration: 0.55, peakGain: 0.24 },
+          { freq: 1046.50, type: "triangle", startOffset: 2.50, duration: 0.65, peakGain: 0.22 },
+          { freq: 1567.98, type: "sine", startOffset: 3.00, duration: 0.85, peakGain: 0.25 },
+
+          { freq: 1318.51, type: "triangle", startOffset: 4.15, duration: 0.85, peakGain: 0.24 }
         ];
 
-        notes.forEach((n) => {
+        chimes.forEach((n) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           const t0 = ctx.currentTime + n.startOffset;
 
-          osc.type = "sawtooth";
+          osc.type = n.type;
           osc.frequency.setValueAtTime(n.freq, t0);
 
           gain.gain.setValueAtTime(0.001, t0);
-          gain.gain.exponentialRampToValueAtTime(0.35, t0 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(n.peakGain, t0 + 0.04);
           gain.gain.exponentialRampToValueAtTime(0.001, t0 + n.duration);
 
           osc.connect(gain);
           gain.connect(ctx.destination);
 
           osc.start(t0);
-          osc.stop(t0 + n.duration + 0.02);
+          osc.stop(t0 + n.duration + 0.04);
         });
       } catch {
         // ignore audio error
